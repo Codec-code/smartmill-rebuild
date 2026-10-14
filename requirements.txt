@@ -1,0 +1,30 @@
+# Core numeric and data libraries
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+scikit-learn==1.9.0
+
+# Plotting and visualization
+matplotlib==3.11.1
+seaborn
+plotly
+
+# Statistical and modeling helpers
+statsmodels
+
+# Jupyter and interactive
+jupyterlab==4.6.3
+ipykernel==7.3.0
+ipywidgets
+
+# File formats and IO
+openpyxl
+xlrd
+pillow==12.3.0
+
+# Utilities and HTTP
+requests==2.34.2
+
+# Optional but useful
+python-dateutil==2.9.0.post0
+tqdm
