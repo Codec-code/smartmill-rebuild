@@ -1,11 +1,48 @@
-venv_data/
-
-.ipynb_checkpoints/
-
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 
-*.pyc
+# Virtual environments
+.venv/
+venv/
+env/
 
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Data — raw and processed are never committed
+data/raw/*
+data/processed/*
+data/baselines/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/baselines/.gitkeep
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
 .DS_Store
-
 Thumbs.db
+
+# Secrets (if any ever appear)
+.env
+*.key
+*.pem
