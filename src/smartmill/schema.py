@@ -116,16 +116,16 @@ class Parameter(BaseModel):
         prior_var = prior.sigma**2
         precision = 1.0 / prior_var
         weighted_sum = prior.value / prior_var
-        
+
         # Add evidence precision
         for ev in self.evidence:
             ev_precision = 1.0 / (ev.sigma**2)
             precision += ev_precision
             weighted_sum += ev.value * ev_precision
-            
+
         post_var = 1.0 / precision
         post_mean = weighted_sum * post_var
-        
+
         # Conflict check
         if abs(post_mean - prior.value) > 2 * prior.sigma:
             self.conflict_flag = True
@@ -144,10 +144,10 @@ class Parameter(BaseModel):
             ev_low, ev_high = ev.value - 2*ev.sigma, ev.value + 2*ev.sigma
             low = max(low, ev_low)
             high = min(high, ev_high)
-            
+
         if low > high:
             self.conflict_flag = True
             self.current_status = Status.ESTIMATED
             return {"low": float("nan"), "high": float("nan")}
-            
+
         return {"low": low, "high": high}
