@@ -38,7 +38,7 @@ class PointPrior(BaseModel):
     value: float
     unit: str
     source: SourceTag
-    sigma: float = Field(gt=0, description="Standard deviation (uncertainty)")
+    sigma: float = Field(ge=0, description="Standard deviation (uncertainty)")
 
 
 class IntervalPrior(BaseModel):
@@ -112,8 +112,17 @@ class Parameter(BaseModel):
 
     def _compute_gaussian_posterior(self, prior: PointPrior) -> dict[str, float]:
         """Inverse-variance weighting for Gaussian evidence."""
-        # Start with the prior precision
         prior_var = prior.sigma**2
+
+        # NEW: Guard against zero variance (exact values like nameplates)
+        if prior_var == 0:
+            if self.evidence:
+                self.conflict_flag = True
+                self.current_status = Status.ESTIMATED
+                raise ValueError(f"Parameter {self.name} has zero prior uncertainty but received evidence.")
+            return {"mean": prior.value, "variance": 0.0, "sigma": 0.0}
+
+        # Start with the prior precision
         precision = 1.0 / prior_var
         weighted_sum = prior.value / prior_var
 
@@ -151,3 +160,9 @@ class Parameter(BaseModel):
             return {"low": float("nan"), "high": float("nan")}
 
         return {"low": low, "high": high}
+
+class MachineModel(BaseModel):
+    """A complete machine model, containing all its parameters."""
+    machine_id: str
+    name: str
+    parameters: dict[str, Parameter]

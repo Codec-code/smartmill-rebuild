@@ -1,0 +1,19 @@
+machine_id: dehuller
+name: "15 kW Dehuller (Y160L-4)"
+
+parameters:
+  rated_power:
+    name: "Rated Power"
+    prior: { type: "point", value: 15.0, unit: "kW", source: "PLATE", sigma: 0.0 }
+  rated_voltage:
+    name: "Rated Voltage"
+    prior: { type: "point", value: 380.0, unit: "V", source: "PLATE", sigma: 0.0 }
+  rated_current:
+    name: "Rated Current"
+    prior: { type: "point", value: 30.3, unit: "A", source: "PLATE", sigma: 0.5 }
+  rated_speed:
+    name: "Rated Speed"
+    prior: { type: "point", value: 1460.0, unit: "RPM", source: "PLATE", sigma: 5.0 }
+  poles:
+    name: "Number of Poles"
+    prior: { type: "point", value: 4.0, unit: "dimensionless", source: "PLATE", sigma: 0.0 }

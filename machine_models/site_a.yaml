@@ -1,0 +1,10 @@
+machine_id: site_a
+name: "Reference Site A"
+
+parameters:
+  mains_frequency:
+    name: "Mains Frequency"
+    prior: { type: "point", value: 50.0, unit: "Hz", source: "PLATE", sigma: 0.1 }
+  mains_voltage:
+    name: "Nominal Mains Voltage"
+    prior: { type: "point", value: 380.0, unit: "V", source: "PLATE", sigma: 0.0 }

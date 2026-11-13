@@ -1,0 +1,67 @@
+machine_id: hammer_mill
+name: "22 kW Hammer Mill (Y2-180L-4)"
+
+parameters:
+  rated_power:
+    name: "Rated Power"
+    prior:
+      type: "point"
+      value: 22.0
+      unit: "kW"
+      source: "PLATE"
+      sigma: 0.0
+
+  rated_voltage:
+    name: "Rated Voltage"
+    prior:
+      type: "point"
+      value: 380.0
+      unit: "V"
+      source: "PLATE"
+      sigma: 0.0
+
+  rated_current:
+    name: "Rated Current"
+    prior:
+      type: "point"
+      value: 43.2
+      unit: "A"
+      source: "PLATE"
+      sigma: 0.5
+
+  rated_speed:
+    name: "Rated Speed"
+    prior:
+      type: "point"
+      value: 1470.0
+      unit: "RPM"
+      source: "PLATE"
+      sigma: 5.0
+
+  poles:
+    name: "Number of Poles"
+    prior:
+      type: "point"
+      value: 4.0
+      unit: "dimensionless"
+      source: "PLATE"
+      sigma: 0.0
+
+  power_factor:
+    name: "Power Factor"
+    prior:
+      type: "point"
+      value: 0.95
+      unit: "dimensionless"
+      source: "PLATE"
+      sigma: 0.02
+    conflict_flag: true  # Flagged because catalogue says 0.86
+
+  rotor_diameter:
+    name: "Rotor Diameter"
+    prior:
+      type: "interval"
+      low: 0.35
+      high: 0.60
+      unit: "m"
+      source: "ASSUMED"
