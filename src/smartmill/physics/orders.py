@@ -1,8 +1,8 @@
 """Generate the expected frequency map (order table) for a machine."""
 
-from smartmill.schema import MachineModel
-from smartmill.physics.motor import pole_pass_frequency, shaft_frequency, synchronous_speed
 from smartmill.physics.bearing import defect_frequencies_hz
+from smartmill.physics.motor import pole_pass_frequency, shaft_frequency, synchronous_speed
+from smartmill.schema import MachineModel
 
 # Geometry from HANDOFF.md (some are ASSUMED, to be verified)
 BEARING_GEOMETRY = {
@@ -12,24 +12,24 @@ BEARING_GEOMETRY = {
 }
 
 def generate_order_table(
-    model: MachineModel, 
-    bearing_type: str = "6311", 
+    model: MachineModel,
+    bearing_type: str = "6311",
     drive_ratio: float = 2.0
 ) -> dict[str, float]:
     """Generate a dictionary of expected frequencies (in Hz).
-    
-    Note: drive_ratio is currently a parameter because we have not 
+
+    Note: drive_ratio is currently a parameter because we have not
     measured the physical pulleys yet. It defaults to 2.0 for the hammer mill.
     """
     # 1. Extract basic parameters from the model
     speed = model.parameters["rated_speed"].expected_value
     poles = int(model.parameters["poles"].expected_value)
     f_mains = 50.0 # Assumed for now, can be pulled from site_a.yaml later
-    
+
     # 2. Motor calculations
     n_sync = synchronous_speed(f_mains, poles)
     f_r = shaft_frequency(speed)
-    
+
     orders = {
         "mains_1x": f_mains,
         "mains_2x": f_mains * 2.0,
@@ -40,15 +40,15 @@ def generate_order_table(
         "pole_pass": pole_pass_frequency(n_sync, speed, poles),
         "slip_freq": abs(n_sync - speed) / 60.0,
     }
-    
+
     # 3. Driven equipment calculations (rotor / roll)
     f_driven = f_r * drive_ratio
     orders["driven_1x"] = f_driven
     orders["driven_2x"] = f_driven * 2.0
-    
+
     # 4. Belt pass frequency (assuming 3 belts, so 3x driven speed)
     orders["belt_pass"] = f_driven * 3.0
-    
+
     # 5. Bearing defect frequencies
     if bearing_type in BEARING_GEOMETRY:
         geom = BEARING_GEOMETRY[bearing_type]
