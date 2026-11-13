@@ -90,6 +90,16 @@ class Parameter(BaseModel):
     conflict_flag: bool = False
     posterior: dict[str, float] = Field(default_factory=dict)
 
+    @property
+    def expected_value(self) -> float:
+        """Extract a single expected value from the prior for calculations."""
+        if isinstance(self.prior, PointPrior):
+            return self.prior.value
+        elif isinstance(self.prior, IntervalPrior):
+            return (self.prior.low + self.prior.high) / 2.0
+        else:
+            raise NotImplementedError("Discrete priors do not have a single expected value.")
+
     @model_validator(mode="after")
     def compute_posterior_and_status(self) -> "Parameter":
         """Runs eagerly on initialization to compute posterior and set flags."""
