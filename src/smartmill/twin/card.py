@@ -1,9 +1,10 @@
 """Generate the Twin Card: a summary of what the system knows and predicts."""
 
-from smartmill.schema import MachineModel
 from smartmill.physics.orders import generate_order_table
 from smartmill.physics.resolution import detect_collisions
+from smartmill.schema import MachineModel
 from smartmill.twin.baseline import Baseline
+
 
 def generate_twin_card(
     model: MachineModel,
@@ -14,20 +15,20 @@ def generate_twin_card(
     n_samples: int = 8192
 ) -> dict:
     """Generate a comprehensive summary of the machine's digital twin."""
-    
+
        # 1. Summarize the Knowledge Base Status
     kb_summary: dict[str, int] = {}
-    for param_name, param in model.parameters.items():
+    for _param_name, param in model.parameters.items():
         status = param.current_status.value
         kb_summary[status] = kb_summary.get(status, 0) + 1
-        
+
     # 2. Generate the expected frequency map
     orders = generate_order_table(model, bearing_type, drive_ratio)
-    
+
     # 3. Detect frequency collisions at the current resolution
     collisions = detect_collisions(orders, fs_hz, n_samples)
     collision_list = [f"{c[0]} vs {c[1]} (diff: {c[2]:.3f} Hz)" for c in collisions]
-    
+
     # 4. Baseline Status
     if baseline is None:
         baseline_status = "Not Commissioned"
@@ -38,7 +39,7 @@ def generate_twin_card(
     else:
         baseline_status = "Commissioning (Learning)"
         baseline_version = f"v{baseline.version} (Unfrozen)"
-        
+
     # 5. Build the Twin Card
     card = {
         "machine_id": model.machine_id,
@@ -58,5 +59,5 @@ def generate_twin_card(
             "collisions": collision_list
         }
     }
-    
+
     return card
