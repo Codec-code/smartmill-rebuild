@@ -8,7 +8,8 @@ runner = CliRunner()
 
 def test_twin_card_cli_success() -> None:
     """Test that the twin-card command runs successfully."""
-    result = runner.invoke(app, ["--machine", "hammer_mill"])
+    # Add "twin-card" to the list of arguments
+    result = runner.invoke(app, ["twin-card", "--machine", "hammer_mill"])
 
     # Check exit code is 0 (success)
     assert result.exit_code == 0
@@ -22,7 +23,8 @@ def test_twin_card_cli_success() -> None:
 
 def test_twin_card_cli_invalid_machine() -> None:
     """Test that an invalid machine ID fails gracefully."""
-    result = runner.invoke(app, ["--machine", "does_not_exist"])
+    # Add "twin-card" to the list of arguments
+    result = runner.invoke(app, ["twin-card", "--machine", "does_not_exist"])
 
     # Check exit code is 1 (error)
     assert result.exit_code == 1
