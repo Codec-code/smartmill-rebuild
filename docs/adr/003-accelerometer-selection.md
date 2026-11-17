@@ -1,6 +1,6 @@
 # ADR-003: Accelerometer Selection and Bandwidth Constraints
 
-* **Status:** Accepted
+* **Status:** Accepted (Pending Validation via Phase 5.9 Protocol)
 * **Date:** 2026-11-12
 * **Deciders:** Muduuli Christian James
 
@@ -14,3 +14,4 @@ We will use the MPU6050 for initial baseline data collection (capturing motor an
 * **Easier:** We can proceed with software development and structural vibration testing using the hardware already owned.
 * **Harder:** Bearing diagnostics are deferred until a hardware upgrade is proven necessary and sourced. 
 * **Out of scope:** High-frequency envelope analysis (>260 Hz) using the MPU6050.
+* * **Pending:** The suitability of the MPU6050 for bearing diagnostics is pending the outcome of the `docs/protocols/sensor_bandwidth_experiment.md` experiment.
